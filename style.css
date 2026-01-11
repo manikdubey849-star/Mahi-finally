@@ -1,0 +1,52 @@
+/* GENERAL STYLES */
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:'Segoe UI',sans-serif;color:white;overflow:hidden;text-align:center;background:radial-gradient(circle at top,#2b0033,#0f0024);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+
+/* TEXT */
+.top-text{font-size:clamp(1.8rem,6vw,3rem);margin-bottom:10px;text-shadow:0 0 15px #ff4fa3,0 0 40px #ff85a2;}
+.hint{font-size:1.1rem;opacity:0.9;margin-bottom:40px;}
+
+/* HEART */
+.center-box{z-index:5;cursor:pointer;}
+.heart{width:90px;height:90px;background:#ff4fa3;transform:rotate(45deg);position:relative;animation:beat 1s infinite;box-shadow:0 0 30px #ff4fa3;}
+.heart::before,.heart::after{content:'';width:90px;height:90px;background:#ff4fa3;border-radius:50%;position:absolute;}
+.heart::before{top:-45px;left:0}
+.heart::after{left:-45px;top:0}
+@keyframes beat{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.15)}}
+
+/* HEART RAIN */
+.heart-rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.drop{position:absolute;width:12px;height:12px;background:#ff4fa3;transform:rotate(45deg);animation:fall linear forwards;}
+.drop::before,.drop::after{content:'';width:12px;height:12px;background:#ff4fa3;border-radius:50%;position:absolute;}
+.drop::before{top:-6px}
+.drop::after{left:-6px}
+@keyframes fall{from{transform:translateY(-10vh) rotate(45deg);opacity:0}to{transform:translateY(110vh) rotate(45deg);opacity:0}}
+
+/* SECOND PAGE SPECIFIC */
+.stage-1.hide{opacity:0;pointer-events:none;transition:opacity 1s ease;}
+.stage-2{opacity:0;pointer-events:none;transition:opacity 1.6s ease;}
+.stage-2.show{opacity:1;pointer-events:auto;}
+
+.quote-line{opacity:0;transform:translateX(-100vw);display:block;animation:flyIn 1.6s cubic-bezier(.17,.67,.4,1) forwards;animation-play-state:paused;margin:5px 0;}
+@keyframes flyIn{to{opacity:1;transform:translateX(0);}}
+
+.teddy{font-size:70px;cursor:pointer;margin:30px auto;display:inline-block;animation:bounce 2s infinite, glowTeddy 1.5s ease-in-out infinite alternate;}
+@keyframes glowTeddy{0%{text-shadow:0 0 10px #ff85a2;}50%{text-shadow:0 0 25px #ff4fa3,0 0 50px #ffeb3b;}100%{text-shadow:0 0 10px #ff85a2;}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* FALLING HEARTS SECOND PAGE */
+.falling-heart{position:absolute;width:14px;height:14px;background:#ff4fa3;transform:rotate(45deg);animation:heartFall linear forwards;}
+.falling-heart::before,.falling-heart::after{content:'';position:absolute;width:14px;height:14px;background:#ff4fa3;border-radius:50%;}
+.falling-heart::before{top:-7px;left:0;}
+.falling-heart::after{left:-7px;top:0;}
+@keyframes heartFall{0%{transform:translateY(-10vh) rotate(45deg);opacity:0}10%{opacity:1}100%{transform:translateY(110vh) rotate(45deg);opacity:0}}
+
+/* MOBILE */
+@media(max-width:600px){
+    .heart{width:70px;height:70px;}
+    .heart::before,.heart::after{width:70px;height:70px;}
+    .heart::before{top:-35px;left:0;}
+    .heart::after{left:-35px;top:0;}
+    .teddy{font-size:50px;}
+    .quote-line{font-size:0.9rem !important;}
+}

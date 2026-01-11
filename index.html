@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahi - First Heart</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a0f1f, #2b0f2f, #120015);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #eae6e2;
+  overflow-x: hidden;
+}
+
+/* ===== GLOOMY TEXT EFFECTS ===== */
+.top-text {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 1.95rem;
+  color: #f0c36d;
+  letter-spacing: 0.5px;
+  text-shadow:
+    0 0 6px rgba(240,195,109,0.4),
+    0 0 18px rgba(0,0,0,0.9);
+  animation: slowAppear 2.2s ease forwards;
+}
+
+.hint {
+  text-align: center;
+  padding: 0 18px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #ddd7d3;
+  text-shadow:
+    0 0 6px rgba(0,0,0,0.8),
+    0 0 12px rgba(0,0,0,0.6);
+  opacity: 0;
+  animation: slowAppear 2.2s ease forwards;
+  animation-delay: 0.6s;
+}
+
+/* CENTER */
+.center-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 42px;
+}
+
+/* HEART */
+.heart {
+  width: 96px;
+  height: 96px;
+  background: #ff3d6a;
+  position: relative;
+  transform: rotate(-45deg);
+  cursor: pointer;
+  animation: beat 1.3s infinite ease-in-out,
+             glow 2s infinite alternate;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  background: #ff3d6a;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -48px;
+  left: 0;
+}
+
+.heart::after {
+  left: 48px;
+  top: 0;
+}
+
+/* ANIMATIONS */
+@keyframes beat {
+  0% { transform: rotate(-45deg) scale(1); }
+  25% { transform: rotate(-45deg) scale(1.15); }
+  50% { transform: rotate(-45deg) scale(1); }
+  75% { transform: rotate(-45deg) scale(1.12); }
+  100% { transform: rotate(-45deg) scale(1); }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px rgba(255,61,106,0.6),
+                0 0 40px rgba(255,61,106,0.4);
+  }
+  to {
+    box-shadow: 0 0 40px rgba(255,61,106,1),
+                0 0 80px rgba(255,61,106,0.7);
+  }
+}
+
+/* GLOOMY TEXT ENTRANCE */
+@keyframes slowAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FALLING HEARTS */
+.heart-rain span {
+  position: fixed;
+  top: -20px;
+  animation: fall 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="top-text">Mahi aaj din aa hi gya</h1>
+
+<p class="hint">
+  Teri khushi meri priority hai, tune call ke liye mana kardiya,
+  toh maine kuch alag socha 💛
+</p>
+
+<p class="hint">
+  Sorry Mahi 💛 Kafi time liya, aur sach mein normally ye nahi bolna chahta tha…<br>
+  <strong>Finally, the day has come 🌟</strong><br>
+  Tap this ❤️
+</p>
+
+<div class="center-box">
+  <div class="heart" id="heartBtn"></div>
+</div>
+
+<div class="heart-rain" id="rain"></div>
+
+<script>
+const rain = document.getElementById("rain");
+setInterval(() => {
+  const h = document.createElement("span");
+  h.innerText = "💛";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = Math.random() * 12 + 12 + "px";
+  rain.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 700);
+
+document.getElementById("heartBtn").addEventListener("click", () => {
+  window.location.href = "second.html";
+});
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
